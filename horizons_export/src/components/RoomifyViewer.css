@@ -1,0 +1,46 @@
+.roomify-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 5px;
+  background: #202923;
+  color: #fff;
+}
+.roomify-video, .roomify-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.roomify-video { opacity: 0; pointer-events: none; object-fit: contain; }
+.roomify-canvas { display: block; cursor: grab; touch-action: pan-y; }
+.roomify-canvas:active { cursor: grabbing; }
+.roomify-canvas:focus-visible { outline: 2px solid #fff; outline-offset: -5px; }
+.roomify-hero.is-flat .roomify-video { opacity: 1; }
+.roomify-hero.is-flat .roomify-canvas { display: none; }
+.roomify-overlay { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, #07130b55, transparent 24%, transparent 55%, #07130bba); }
+.roomify-topline { position: absolute; top: 24px; inset-inline: 28px; display: flex; justify-content: space-between; gap: 20px; font-size: 12px; letter-spacing: .045em; text-shadow: 0 1px 6px #0008; pointer-events: none; }
+.roomify-dock { position: absolute; bottom: 26px; left: 50%; transform: translateX(-50%); width: min(620px, calc(100% - 56px)); }
+.roomify-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; }
+.roomify-hint { display: flex; align-items: center; gap: 9px; font-size: 12px; color: #ffffffe0; text-shadow: 0 1px 6px #000a; }
+.roomify-controls { display: flex; align-items: center; padding: 3px; background: #14231eb8; border: 1px solid #ffffff26; border-radius: 30px; backdrop-filter: blur(16px); }
+.roomify-control { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; color: #fff; transition: background .15s; }
+.roomify-control:hover { background: #ffffff26; }
+.roomify-control:disabled { opacity: .3; cursor: default; }
+.roomify-control-divider { height: 15px; width: 1px; margin-inline: 3px; background: #ffffff30; }
+.roomify-scenes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; padding: 6px; background: #fdfdfbef; border: 1px solid #fff7; border-radius: 10px; backdrop-filter: blur(16px); }
+.roomify-scenes button { display: flex; align-items: center; justify-content: center; gap: 9px; min-height: 52px; padding: 10px 6px; border-radius: 6px; color: #454d47; font-size: 13px; line-height: 1.3; transition: color .15s, background .15s; }
+.roomify-scenes button:hover { background: #e5e9e1; }
+.roomify-scenes button[aria-pressed="true"] { color: #fff; background: #334a3d; }
+.roomify-hero button:focus-visible { outline: 2px solid #a9d6b5; outline-offset: 3px; }
+.roomify-message { position: absolute; left: 50%; top: 40%; transform: translate(-50%, -50%); width: max-content; max-width: calc(100% - 40px); text-align: center; font-size: 14px; padding: 14px 20px; border-radius: 8px; background: #16251ce6; }
+.roomify-message p { line-height: 1.6; }
+.roomify-message button { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 14px; border-radius: 5px; margin-top: 10px; color: #21372a; background: #fff; }
+.roomify-hero:fullscreen { width: 100%; height: 100%; margin: 0; border-radius: 0; }
+.detail-roomify .roomify-hero.is-expanded { position: fixed; inset: 0; z-index: 100; width: 100%; height: 100dvh; min-height: 0; margin: 0; border-radius: 0; }
+@media (max-width: 600px) {
+  .roomify-topline { top: 18px; inset-inline: 18px; font-size: 11px; }
+  .roomify-dock { bottom: 18px; width: calc(100% - 24px); }
+  .roomify-toolbar { flex-direction: column; gap: 13px; margin-bottom: 12px; }
+  .roomify-control { width: 42px; height: 42px; }
+  .roomify-scenes { gap: 3px; padding: 5px; }
+  .roomify-scenes button { flex-direction: column; gap: 8px; min-height: 67px; padding: 8px 3px; font-size: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .roomify-scenes button, .roomify-control { transition: none; }
+}

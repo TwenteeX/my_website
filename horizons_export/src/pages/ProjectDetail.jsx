@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { lazy, Suspense } from 'react';
 import { Link, useParams, useLocation } from 'react-router-dom';
 import { Helmet } from 'react-helmet';
 import { ArrowLeft, ArrowUpRight, ArrowRight } from 'lucide-react';
@@ -7,6 +7,8 @@ import { projectImages, projectCards, orderProjects } from '@/data/projectCatalo
 import ProjectImage from '@/components/ProjectImage';
 import ProjectSection from '@/components/ProjectSection';
 import MethodFigure from '@/components/MethodFigure';
+
+const RoomifyViewer = lazy(() => import('@/components/RoomifyViewer'));
 
 export default function ProjectDetail({ language }) {
   const { id } = useParams();
@@ -28,18 +30,21 @@ export default function ProjectDetail({ language }) {
   const intro = project.sections[0]?.fullWidth ? project.sections[0] : null;
   const sections = intro ? project.sections.slice(1) : project.sections;
 
-  return <main tabIndex={-1} id="main" className="detail-page shell">
+  return <main tabIndex={-1} id="main" className={'detail-page shell' + (project.id === 1 ? ' detail-roomify' : '')}>
     <Helmet>
       <title>{project.title} — Yunxiang Ma</title>
       <meta name="description" content={project.description} />
     </Helmet>
+    {project.id === 1 && <Suspense fallback={<div className="roomify-hero roomify-loading" role="status">{zh ? '正在载入全景…' : 'Loading panorama…'}</div>}>
+      <RoomifyViewer language={language} />
+    </Suspense>}
     <Link className="detail-back" to={backTo}><ArrowLeft size={15} />{zh ? '全部项目' : 'All work'}</Link>
     <header className="detail-header">
       <p className="eyebrow">{project.year} / {zh ? '研究与设计' : 'Research & design'}</p>
       <h1>{project.title}</h1>
       <p>{project.description}</p>
     </header>
-    {!project.coverInSections && (project.coverStyle === 'method' ? <MethodFigure src={projectImages[project.id]} language={language} /> : <div className={'detail-cover' + (project.coverFit === 'cover' ? ' detail-cover-crop' : '')}>
+    {project.id !== 1 && !project.coverInSections && (project.coverStyle === 'method' ? <MethodFigure src={projectImages[project.id]} language={language} /> : <div className={'detail-cover' + (project.coverFit === 'cover' ? ' detail-cover-crop' : '')}>
       <ProjectImage key={project.id} src={projectImages[project.id]} poster={poster} alt={project.title} controls language={language} {...(poster ? { width: coverWidth, height: coverHeight, style: { height: 'auto' } } : {})} />
     </div>)}
     {intro && <div className="detail-body detail-intro"><ProjectSection section={intro} project={project} language={language} /></div>}
