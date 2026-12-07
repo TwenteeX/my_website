@@ -24,6 +24,7 @@ export default function ProjectDetail({ language }) {
 
   const next = projects[(projects.indexOf(project) + 1) % projects.length];
   const poster = projectCards[project.id]?.poster;
+  const [coverWidth, coverHeight] = project.coverDimensions || [1280, 720];
   const intro = project.sections[0]?.fullWidth ? project.sections[0] : null;
   const sections = intro ? project.sections.slice(1) : project.sections;
 
@@ -39,7 +40,7 @@ export default function ProjectDetail({ language }) {
       <p>{project.description}</p>
     </header>
     {!project.coverInSections && (project.coverStyle === 'method' ? <MethodFigure src={projectImages[project.id]} language={language} /> : <div className={'detail-cover' + (project.coverFit === 'cover' ? ' detail-cover-crop' : '')}>
-      <ProjectImage key={project.id} src={projectImages[project.id]} poster={poster} alt={project.title} controls language={language} {...(poster ? { width: 1280, height: 720, style: { height: 'auto' } } : {})} />
+      <ProjectImage key={project.id} src={projectImages[project.id]} poster={poster} alt={project.title} controls language={language} {...(poster ? { width: coverWidth, height: coverHeight, style: { height: 'auto' } } : {})} />
     </div>)}
     {intro && <div className="detail-body detail-intro"><ProjectSection section={intro} project={project} language={language} /></div>}
     <div className="detail-layout">

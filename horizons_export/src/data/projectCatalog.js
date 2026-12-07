@@ -1,7 +1,7 @@
 // Homepage-sized summaries and cover choices; full research content stays in projects.js.
 // Roomify stays first; other projects sort by their latest year.
 // This order resolves ties within the same year.
-export const projectOrder = [1, 10, 9, 8, 7, 3, 6, 4, 11, 2, 5, 12];
+export const projectOrder = [1, 10, 13, 9, 8, 7, 3, 6, 4, 11, 2, 5, 12];
 export const projectImages = {
   1: '/images/roomify-demo.gif', 2: '/images/boardgame-head.png',
   3: '/images/imagine-head.png', 4: '/images/hongkong-head.png',
@@ -11,11 +11,13 @@ export const projectImages = {
   10: '/images/peter-pan-showcase-cover.jpg',
   11: '/images/batavia-cover.jpg',
   12: '/images/perspective-cover.jpg',
+  13: '/images/selection-repair/cover.gif',
 };
 export const projectCards = {
   1: { en: 'Generative environments, grounded in real space.', zh: '以真实空间为基础的生成式虚拟环境。', recognition: 'CHI 2026 · UIST 2026 Demo', image: '/images/roomify-demo-card.gif', poster: '/images/roomify-demo-poster.jpg' },
   9: { en: 'A custom depth benchmark, from public data to model tuning.', zh: '从公开数据到自建深度评测基准与模型微调。', image: '/images/VLMFT-img.png', fit: 'contain' },
   10: { en: 'A projected shadow, a physical space, and a playful exchange.', zh: '以影子为媒介，在真实空间中展开具身交互。', recognition: 'CMU School of Design Showcase' },
+  13: { title: { en: 'Selection Repair', zh: '三维选区修复' }, en: 'From imperfect 2D prompts to complete 3D part selections.', zh: '从不完整的二维提示，恢复三维部件选区。', poster: '/images/selection-repair/cover-poster.png', fit: 'contain' },
   11: { title: { en: 'Sinking Batavia', zh: '巴达维亚之沉没' }, en: 'Three cinematic worlds, translated into a coastal museum.', zh: '将电影中的三层世界转译为海岸上的文化共生博物馆。' },
   12: { title: { en: 'The Other Perspective', zh: '另一种视角' }, en: 'A community pavilion for people, plants, and the city.', zh: '以共同建造的公共装置，呈现人、植物与城市的共生。', recognition: 'Best Popularity Award' },
   7: { en: 'Making music through color, shape, and motion.', zh: '用色彩、形状与动作创作音乐。', image: '/images/SyneSound 6.png', recognition: 'NOVA Most InNOVAtive Prize' },
@@ -29,7 +31,7 @@ export const projectCards = {
 export const projectFilters = [
   { id: 'all', en: 'All work', zh: '全部', ids: null },
   { id: 'products', en: 'Products', zh: '产品', ids: [1, 5, 7] },
-  { id: 'compdesign', en: 'Computational design', zh: '计算设计', ids: [2, 3, 9] },
+  { id: 'compdesign', en: 'Computational design', zh: '计算设计', ids: [2, 3, 9, 13] },
   { id: 'architecture', en: 'Architecture', zh: '建筑', ids: [11, 12] },
   { id: 'dataviz', en: 'Data & cities', zh: '数据与城市', ids: [4] },
   { id: 'xr', en: 'Spatial experiences', zh: '空间体验', ids: [1, 6, 8, 10, 12] },

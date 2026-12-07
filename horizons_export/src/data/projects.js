@@ -1,5 +1,8 @@
+import { selectionRepair } from './selectionRepair.js';
+
 export const projectsData = {
   "en": [
+    selectionRepair.en,
     {
       "id": 1,
       "category": "products",
@@ -1482,6 +1485,7 @@ export const projectsData = {
     }
   ],
   "zh": [
+    selectionRepair.zh,
     {
       "id": 1,
       "category": "products",
