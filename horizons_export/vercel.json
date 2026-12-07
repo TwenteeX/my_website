@@ -3,6 +3,13 @@
   "outputDirectory": "dist",
   "framework": "vite",
   "installCommand": "npm install",
+  "redirects": [
+    {
+      "source": "/documents/selection-repair/:path*",
+      "destination": "/projects/13",
+      "permanent": false
+    }
+  ],
   "rewrites": [
     {
       "source": "/(.*)",

@@ -1,2 +1,5 @@
 horizons_export/public/videos/*.mp4
 !horizons_export/public/videos/roomify-user-studies.mp4
+# Selection Repair source documents are private; publish the GitHub link only.
+horizons_export/public/documents/selection-repair/*.pdf
+horizons_export/dist/documents/selection-repair/*.pdf

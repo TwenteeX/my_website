@@ -1,5 +1,4 @@
 const imageRoot = '/images/selection-repair/';
-const documentRoot = '/documents/selection-repair/';
 
 function figures(files, captions, dimensions, extra = {}) {
   return {
@@ -32,8 +31,6 @@ export const selectionRepair = {
     ],
     links: [
       { label: 'Code · GitHub', url: 'https://github.com/yongyi2002/selection-repair' },
-      { label: 'Research poster · PDF', url: documentRoot + 'poster-v22-34x24in.pdf' },
-      { label: 'Report · working draft', url: documentRoot + 'report-current-draft.pdf' },
     ],
     sections: [
       {
@@ -100,7 +97,7 @@ export const selectionRepair = {
       },
       {
         title: 'My contribution and what comes next',
-        content: 'I developed the baselines, deformation evaluation, independent replay, statistical analysis, and final evaluation execution. Xinyi Li developed the data, prompting, simulator, reference-generation, and demo components; Yongyi Xiong developed the repair models, controlled comparisons, cross-fitting, and learned editors. We jointly designed the protocols and reviewed the conclusions.\n\nThe next step is to test broader category coverage and real-user control placement, and to improve target completion and background stability together. The current study includes only two unseen categories and uses geometric references rather than measured physical deformation. The linked report is the December 2 working draft; its proposed Raw+SAM refinement baseline remains unevaluated and is excluded from the results shown here.',
+        content: 'I developed the baselines, deformation evaluation, independent replay, statistical analysis, and final evaluation execution. Xinyi Li developed the data, prompting, simulator, reference-generation, and demo components; Yongyi Xiong developed the repair models, controlled comparisons, cross-fitting, and learned editors. We jointly designed the protocols and reviewed the conclusions.\n\nThe next step is to test broader category coverage and real-user control placement, and to improve target completion and background stability together. The current study includes only two unseen categories and uses geometric references rather than measured physical deformation.',
         images: [],
       },
     ],
@@ -115,8 +112,6 @@ export const selectionRepair = {
     ],
     links: [
       { label: '项目代码 · GitHub', url: 'https://github.com/yongyi2002/selection-repair' },
-      { label: '研究海报 · PDF', url: documentRoot + 'poster-v22-34x24in.pdf' },
-      { label: '研究报告 · 当前草稿', url: documentRoot + 'report-current-draft.pdf' },
     ],
     sections: [
       {
@@ -183,7 +178,7 @@ export const selectionRepair = {
       },
       {
         title: '我的贡献与下一步',
-        content: '我负责基线方法、形变评估、独立重放验证、统计分析与最终评测执行。Xinyi Li 负责数据、提示生成、模拟器、参照生成与演示组件；Yongyi Xiong 负责修复模型、受控对比、交叉拟合与学习编辑器。团队共同设计实验协议，并讨论和复核结论。\n\n后续需要扩大类别覆盖、评估真实用户的控制点选择，并同时改善目标完成度与背景稳定性。当前实验只有两个未见类别，形变参照来自几何算法，而非真实物理运动测量。所附报告为 12 月 2 日的当前草稿，其中提出的 Raw+SAM 细化基线尚未完成评测，不计入本页展示的结果。',
+        content: '我负责基线方法、形变评估、独立重放验证、统计分析与最终评测执行。Xinyi Li 负责数据、提示生成、模拟器、参照生成与演示组件；Yongyi Xiong 负责修复模型、受控对比、交叉拟合与学习编辑器。团队共同设计实验协议，并讨论和复核结论。\n\n后续需要扩大类别覆盖、评估真实用户的控制点选择，并同时改善目标完成度与背景稳定性。当前实验只有两个未见类别，形变参照来自几何算法，而非真实物理运动测量。',
         images: [],
       },
     ],

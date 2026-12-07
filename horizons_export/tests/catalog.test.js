@@ -62,6 +62,17 @@ test('filters and presentation metadata reference real projects', () => {
   }
 });
 
+test('Selection Repair publishes only its GitHub resource, never private source PDFs', () => {
+  for (const language of ['en', 'zh']) {
+    const project = projectsData[language].find(item => item.id === 13);
+    assert.deepEqual(project.links.map(link => link.url), ['https://github.com/yongyi2002/selection-repair']);
+  }
+  for (const filename of ['poster-v22-34x24in.pdf', 'report-current-draft.pdf']) {
+    assert.equal(assetExists('/documents/selection-repair/' + filename), false, 'Private PDF in public assets: ' + filename);
+    assert.equal(existsSync(new URL('../dist/documents/selection-repair/' + filename, import.meta.url)), false, 'Private PDF in build: ' + filename);
+  }
+});
+
 test('the catalog preserves every project and safely includes future additions', () => {
   const original = projectsData.en.map(({ id }) => id);
   const ordered = orderProjects(projectsData.en);
