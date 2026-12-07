@@ -1,10 +1,13 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { ArrowUpRight, Download } from 'lucide-react';
 import ResearchVenn from './ResearchVenn';
 import ContactLinks from './ContactLinks';
+import { seedExperience } from '@/data/seedInternship';
 
 export default function About({ language }) {
   const zh = language === 'zh';
+  const experience = seedExperience[language];
   return <section id="about" className="section shell">
     <header className="section-heading"><div><p className="eyebrow">{zh ? '关于我' : 'A little background'}</p><h1>{zh ? '从建筑到空间智能' : 'From architecture to spatial intelligence'}</h1></div></header>
     <div className="about-grid">
@@ -22,6 +25,19 @@ export default function About({ language }) {
         <figcaption>{zh ? '清华大学毕业留影' : 'Graduation at Tsinghua University'}</figcaption>
       </figure>
     </div>
+    <section className="about-experience" aria-labelledby="experience-heading">
+      <div>
+        <p className="eyebrow">{zh ? '行业实践' : 'Industry practice'}</p>
+        <h2 id="experience-heading">{zh ? '实习经历' : 'Experience'}</h2>
+      </div>
+      <article>
+        <p className="experience-meta">{experience.location}<span aria-hidden="true"> · </span>{experience.period}</p>
+        <h3>{experience.organization}</h3>
+        <p className="experience-role">{experience.role}</p>
+        <p className="experience-summary">{experience.summary}</p>
+        <Link className="text-link" to="/projects/14">{zh ? '查看工作与反思' : 'Explore the work & reflections'}<ArrowUpRight size={15} aria-hidden="true" /></Link>
+      </article>
+    </section>
     <div className="about-research">
       <div className="about-research-copy">
         <p className="eyebrow">{zh ? '研究兴趣' : 'Research interests'}</p>

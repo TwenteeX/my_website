@@ -1,7 +1,7 @@
 // Homepage-sized summaries and cover choices; full research content stays in projects.js.
 // Roomify stays first; other projects sort by their latest year.
 // This order resolves ties within the same year.
-export const projectOrder = [1, 10, 13, 9, 8, 7, 3, 6, 4, 11, 2, 5, 12];
+export const projectOrder = [1, 14, 13, 9, 10, 8, 7, 3, 6, 4, 11, 2, 5, 12];
 export const projectImages = {
   1: '/images/roomify-demo.gif', 2: '/images/boardgame-head.png',
   3: '/images/imagine-head.png', 4: '/images/hongkong-head.png',
@@ -12,8 +12,10 @@ export const projectImages = {
   11: '/images/batavia-cover.jpg',
   12: '/images/perspective-cover.jpg',
   13: '/images/selection-repair/cover.gif',
+  14: '/images/seed-internship/floor-plan-cover.gif',
 };
 export const projectCards = {
+  14: { title: { en: 'AI 3D Coding · ByteDance Seed', zh: 'AI 三维编程 · 字节跳动 Seed' }, en: 'Data strategy, evaluation, and cross-functional delivery.', zh: '连接数据策略、模型评估与跨团队交付。', recognition: 'Product management internship', image: '/images/seed-internship/floor-plan-card.gif', poster: '/images/seed-internship/floor-plan-poster.jpg' },
   1: { en: 'Generative environments, grounded in real space.', zh: '以真实空间为基础的生成式虚拟环境。', recognition: 'CHI 2026 · UIST 2026 Demo', image: '/images/roomify-demo-card.gif', poster: '/images/roomify-demo-poster.jpg' },
   9: { en: 'A custom depth benchmark, from public data to model tuning.', zh: '从公开数据到自建深度评测基准与模型微调。', image: '/images/VLMFT-img.png', fit: 'contain' },
   10: { en: 'A projected shadow, a physical space, and a playful exchange.', zh: '以影子为媒介，在真实空间中展开具身交互。', recognition: 'CMU School of Design Showcase' },
@@ -30,8 +32,8 @@ export const projectCards = {
 };
 export const projectFilters = [
   { id: 'all', en: 'All work', zh: '全部', ids: null },
-  { id: 'products', en: 'Products', zh: '产品', ids: [1, 5, 7] },
-  { id: 'compdesign', en: 'Computational design', zh: '计算设计', ids: [2, 3, 9, 13] },
+  { id: 'products', en: 'Products', zh: '产品', ids: [1, 5, 7, 14] },
+  { id: 'compdesign', en: 'Computational design', zh: '计算设计', ids: [2, 3, 9, 13, 14] },
   { id: 'architecture', en: 'Architecture', zh: '建筑', ids: [11, 12] },
   { id: 'dataviz', en: 'Data & cities', zh: '数据与城市', ids: [4] },
   { id: 'xr', en: 'Spatial experiences', zh: '空间体验', ids: [1, 6, 8, 10, 12] },

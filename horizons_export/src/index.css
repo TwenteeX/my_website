@@ -134,6 +134,17 @@ html[lang="zh-CN"] .hero-description { letter-spacing: .08em; }
 .about-portrait { margin: 0; }
 .about-portrait img { display: block; width: 100%; aspect-ratio: 1; height: auto; border-radius: 3px; }
 .about-portrait figcaption { margin-top: 12px; font-size: 11px; color: var(--muted-text); }
+.about-experience { display: grid; grid-template-columns: 1fr 2fr; gap: 64px; margin-top: 80px; padding-top: 56px; border-top: 1px solid var(--line); }
+.about-experience h2 { font-size: clamp(28px,3vw,38px); font-weight: 300; margin-top: 16px; }
+.about-experience h3 { font-size: 25px; font-weight: 400; margin-top: 14px; }
+.experience-meta { font-size: 12px; color: var(--muted-text); }
+.experience-role { margin-top: 8px; font-size: 17px; color: var(--ink); }
+.experience-summary { margin: 22px 0; max-width: 68ch; font-size: 16px; line-height: 1.85; color: var(--text); }
+.about-experience .text-link { min-height: 44px; }
+@media (max-width: 600px) {
+  .about-experience { grid-template-columns: 1fr; gap: 28px; margin-top: 56px; padding-top: 40px; }
+  .experience-role { font-size: 16px; }
+}
 .about-research { display: grid; grid-template-columns: 1.2fr 1fr; gap: 90px; align-items: start; padding-top: 64px; margin-top: 80px; border-top: 1px solid var(--line); }
 .about-research-copy h2 { margin: 18px 0 24px; max-width: 20ch; font-size: clamp(28px,3vw,38px); font-weight: 300; line-height: 1.3; }
 .about-research-copy > p:not(.eyebrow) { max-width: 42ch; color: var(--text); font-size: 17px; line-height: 1.85; }

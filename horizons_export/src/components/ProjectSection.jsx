@@ -21,7 +21,7 @@ export default function ProjectSection({ section: s, project, language }) {
         <source src={s.video.src} type="video/mp4" />
         <a href={s.video.src}>{zh ? '下载视频' : 'Download video'}</a>
       </video>
-      <figcaption>{s.video.caption}</figcaption>
+      <figcaption>{s.video.caption}{s.video.credit && <a className="figure-size-link" href={s.video.credit.url} target="_blank" rel="noreferrer">{s.video.credit.label} ↗</a>}</figcaption>
     </figure>}
     {!s.tableAfterImages && table}
     {screenGallery && <p className="screen-gallery-hint">{zh ? '横向滑动浏览界面，点击可查看大图。' : 'Scroll through the screens; select one to view it full size.'}</p>}

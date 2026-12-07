@@ -1,7 +1,9 @@
 import { selectionRepair } from './selectionRepair.js';
+import { seedInternship } from './seedInternship.js';
 
 export const projectsData = {
   "en": [
+    seedInternship.en,
     selectionRepair.en,
     {
       "id": 1,
@@ -1485,6 +1487,7 @@ export const projectsData = {
     }
   ],
   "zh": [
+    seedInternship.zh,
     selectionRepair.zh,
     {
       "id": 1,

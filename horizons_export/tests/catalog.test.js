@@ -92,5 +92,5 @@ test('Roomify stays first while dated projects sort from newest to oldest', () =
     { id: 3003 },
   ];
   assert.deepEqual(orderProjects(projects).map(({ id }) => id), [1, 3002, 3001, 3000, 12, 3003]);
-  for (const language of ['en', 'zh']) assert.equal(orderProjects(projectsData[language])[0].id, 1);
+  for (const language of ['en', 'zh']) assert.deepEqual(orderProjects(projectsData[language]).slice(0, 5).map(project => project.id), [1, 14, 13, 9, 10]);
 });

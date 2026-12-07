@@ -1,3 +1,5 @@
+import { seedExperience } from './seedInternship.js';
+
 export const places = [
  {id:'beijing',en:'Beijing',zh:'北京',coords:[116.4074,39.9042],label:[843,107],pin:[825,128]},
  {id:'qingdao',en:'Qingdao',zh:'青岛',coords:[120.3826,36.0671],label:[871,165],pin:[851,164]},
@@ -22,7 +24,7 @@ export const journey = [
  {id:'research-assistant',place:'beijing',start:'2025-06-01',end:'2025-08-31',date:'Jun—Aug 2025',dateZh:'2025.06—08',en:'Research assistant · Tsinghua',zh:'清华大学科研助理',detailEn:'Worked on Roomify at the Institute of Network Sciences and Cyberspace, Tsinghua University.',detailZh:'在清华大学网络空间与网络安全研究所担任科研助理，参与 Roomify 研究。'},
  {id:'cmu',place:'pittsburgh',start:'2025-08-01',end:'2027-05-31',date:'Aug 2025—May 2027',dateZh:'2025.08—2027.05',en:'Carnegie Mellon University',zh:'卡耐基梅隆大学',detailEn:'M.S. in Computational Design, Applied AI & Machine Learning track. Expected graduation: May 2027.',detailZh:'攻读计算设计硕士，方向为应用人工智能与机器学习，预计于 2027 年 5 月毕业。'},
  {id:'chi',place:'barcelona',start:'2026-04-01',end:'2026-04-30',date:'Apr 2026',dateZh:'2026.04',en:'CHI 2026',zh:'CHI 2026',detailEn:'Attended CHI 2026 with the Roomify research project.',detailZh:'携 Roomify 研究项目参加 CHI 2026。'},
- {id:'bytedance',place:'beijing',start:'2026-05-01',end:'2026-08-31',date:'May—Aug 2026',dateZh:'2026.05—08',en:'ByteDance Seed internship',zh:'字节跳动 Seed 实习',detailEn:'Machine learning product management internship focused on VLM data strategy and 3D coding.',detailZh:'机器学习产品经理实习，负责视觉语言模型数据策略与 3D 编程方向。'},
+ {id:'bytedance',place:'beijing',start:'2026-05-01',end:'2026-08-31',date:'May—Aug 2026',dateZh:'2026.05—08',en:'ByteDance Seed · '+seedExperience.en.role,zh:'字节跳动 Seed · '+seedExperience.zh.role,detailEn:seedExperience.en.summary,detailZh:seedExperience.zh.summary},
  {id:'uist',place:'detroit',start:'2026-11-01',end:'2026-11-30',date:'Nov 2026',dateZh:'2026.11',en:'UIST 2026 · Live demo',zh:'UIST 2026 · 现场演示',detailEn:'Planned live demonstration of Roomify at UIST 2026. Demo accepted.',detailZh:'计划在 UIST 2026 现场演示 Roomify；Demo 已录用。'}
 ];
 export const projectPoint=([lon,lat])=>[(lon+180)*1000/360,(90-lat)*500/180];

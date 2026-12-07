@@ -40,7 +40,7 @@ export default function ProjectDetail({ language }) {
     </Suspense>}
     <Link className="detail-back" to={backTo}><ArrowLeft size={15} />{zh ? '全部项目' : 'All work'}</Link>
     <header className="detail-header">
-      <p className="eyebrow">{project.year} / {zh ? '研究与设计' : 'Research & design'}</p>
+      <p className="eyebrow">{project.year} / {project.typeLabel || (zh ? '研究与设计' : 'Research & design')}</p>
       <h1>{project.title}</h1>
       <p>{project.description}</p>
     </header>
